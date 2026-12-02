@@ -44,21 +44,25 @@ Object oDashboard is a cWebView
         WebSetResponsive piColumnCount rmTabletPortrait to 16
     
         Object oTiles_grp is a cWebGroup
-            Set piColumnSpan to 8
-            Set pbShowBorder to False
-            Set pbShowCaption to False
-            Set piColumnCount to 12
+    Set piColumnSpan to 24
+    Set pbShowBorder to False
+    Set pbShowCaption to False
+    Set piColumnCount to 12
+
+    WebSetResponsive piColumnSpan rmMobile to 1
+    WebSetResponsive piColumnSpan rmTabletPortrait to 16
             
             Set psCSSClass to "TilesGroup"
     
-            Object oWelcomeTile is a cWebHtmlBox
-                Set piColumnSpan to 6
+           Object oWelcomeTile is a cWebHtmlBox
+    Set piColumnSpan to 4
+    Set piColumnIndex to 0
                 Set psCSSClass to "Tile Light"
-                Set psHtml to '<div Class="WebCon_Sizer"><div class="Tile_Title">Welcome</div><div Class="Tile_Subtitle">--</div></div>'
+                Set psHtml to '<div Class="WebCon_Sizer"><div class="Tile_Title">Bienvenido</div><div Class="Tile_Subtitle">--</div></div>'
     
                 Procedure OnLoad
                     Send UpdateHTML ('<div class="WebCon_Sizer">' + ;
-                                     '<div class="Tile_Title">Welcome</div>' +;
+                                     '<div class="Tile_Title">Bienvenido</div>' +;
                                      '<div class="Tile_Subtitle">' - htmlEncode(psUserName(ghoWebSessionManager)) - '</div>' +;
                                      '</div>')
                 End_Procedure
@@ -66,11 +70,11 @@ Object oDashboard is a cWebView
             End_Object
     
             Object oTile2 is a cWebHtmlBox
-                Set pbServerOnClick to True
-                Set piColumnSpan to 6
-                Set piColumnIndex to 6
+    Set pbServerOnClick to True
+    Set piColumnSpan to 4
+    Set piColumnIndex to 4
                 Set psCSSClass to "Tile LightAlternate"
-                Set psHtml to '<div class="WebCon_Sizer" data-ServerOnClick="openview"><div Class="Tile_Title">Jugadores</div><div class="Tile_Subtitle"></div></div>'
+                Set psHtml to '<div class="WebCon_Sizer" data-ServerOnClick="openview"><div class="Tile_Icon">&#9917;</div><div class="Tile_Title">Jugadores</div><div class="Tile_Subtitle">Gesti&#243;n de futbolistas</div></div>'
                                 
                 WebRegisterPath ntNavigateForwardCustom oListadoJugadores
                 
@@ -80,11 +84,12 @@ Object oDashboard is a cWebView
                 
             End_Object
     
-            Object oTile3 is a cWebHtmlBox
-                Set pbServerOnClick to True
-                Set piColumnSpan to 6
+           Object oTile3 is a cWebHtmlBox
+    Set pbServerOnClick to True
+    Set piColumnSpan to 4
+    Set piColumnIndex to 8
                 Set psCSSClass to "Tile Dark"
-                Set psHtml to '<div class="WebCon_Sizer" data-ServerOnClick="openview"><div Class="Tile_Title">Entrenadores</div><div class="Tile_Subtitle"></div></div>'
+                Set psHtml to '<div class="WebCon_Sizer" data-ServerOnClick="openview"><div class="Tile_Icon">&#128203;</div><div class="Tile_Title">Entrenadores</div><div class="Tile_Subtitle">Cuerpo t&#233;cnico</div></div>'
                     WebRegisterPath ntNavigateForwardCustom oListadoEntrenadores
                 
                 Procedure OnClick String sId String sParam
@@ -93,12 +98,12 @@ Object oDashboard is a cWebView
                 
             End_Object
     
-            Object oTile4 is a cWebHtmlBox
-                Set pbServerOnClick to True
-                Set piColumnSpan to 6
-                Set piColumnIndex to 6
+           Object oTile4 is a cWebHtmlBox
+    Set pbServerOnClick to True
+    Set piColumnSpan to 4
+    Set piColumnIndex to 0
                 Set psCSSClass to "Tile DarkAlternate"
-                Set psHtml to '<div class="WebCon_Sizer" data-ServerOnClick="openview"><div Class="Tile_Title">Equipos</div><div class="Tile_Subtitle"></div></div>'
+                Set psHtml to '<div class="WebCon_Sizer" data-ServerOnClick="openview"><div class="Tile_Icon">&#128737;&#65039;</div><div class="Tile_Title">Equipos</div><div class="Tile_Subtitle">Gesti&#243;n de clubes</div></div>'
             
                 WebRegisterPath ntNavigateForwardCustom oListadoEquipos
                 
@@ -109,10 +114,10 @@ Object oDashboard is a cWebView
             End_Object
             Object oTile5 is a cWebHtmlBox
     Set pbServerOnClick to True
-    Set piColumnSpan to 6
-    Set piColumnIndex to 0
+    Set piColumnSpan to 4
+    Set piColumnIndex to 4
     Set psCSSClass to "Tile Light"
-    Set psHtml to '<div class="WebCon_Sizer" data-ServerOnClick="openview"><div class="Tile_Title">Ligas</div></div>'
+    Set psHtml to '<div class="WebCon_Sizer" data-ServerOnClick="openview"><div class="Tile_Icon">&#127942;</div><div class="Tile_Title">Ligas</div><div class="Tile_Subtitle">Competiciones deportivas</div></div>'
 
     WebRegisterPath ntNavigateForwardCustom oListadoLigas
 
@@ -123,10 +128,10 @@ Object oDashboard is a cWebView
 End_Object
        Object oTile6 is a cWebHtmlBox
     Set pbServerOnClick to True
-    Set piColumnSpan to 6
-    Set piColumnIndex to 6
+    Set piColumnSpan to 4
+    Set piColumnIndex to 8
     Set psCSSClass to "Tile Dark"
-    Set psHtml to '<div class="WebCon_Sizer" data-ServerOnClick="openview"><div class="Tile_Title">Posiciones</div><div class="Tile_Subtitle"></div></div>'
+    Set psHtml to '<div class="WebCon_Sizer" data-ServerOnClick="openview"><div class="Tile_Icon">&#128205;</div><div class="Tile_Title">Posiciones</div><div class="Tile_Subtitle">Demarcaciones de juego</div></div>'
 
     WebRegisterPath ntNavigateForwardCustom oListadoPosiciones
 

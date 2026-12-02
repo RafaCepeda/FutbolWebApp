@@ -1,0 +1,128 @@
+/* Sprint 3 - Mejora visual del Dashboard */
+
+.Dashboard .Tile .WebCon_Sizer {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: all 0.2s ease;
+}
+
+.Dashboard .Tile .WebCon_Sizer:hover {
+    background-color: #eaf3fa;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.Dashboard .Tile_Title {
+    color: #18334d;
+    font-weight: 600;
+}
+
+.Dashboard .Tile_Subtitle {
+    color: #64748b;
+}
+/* Tarjeta de bienvenida */
+
+.Dashboard .Tile.Light:not(:has([data-ServerOnClick])) .WebCon_Sizer {
+    background: linear-gradient(135deg, #18334d, #285b80);
+}
+
+.Dashboard .Tile.Light:not(:has([data-ServerOnClick])) .Tile_Title {
+    color: #ffffff;
+}
+
+.Dashboard .Tile.Light:not(:has([data-ServerOnClick])) .Tile_Subtitle {
+    color: #dce8f2;
+}
+/* Iconos de los modulos */
+
+.Dashboard .Tile_Icon {
+    font-size: 32px;
+    line-height: 1.2;
+    margin-bottom: 6px;
+}
+/* Ajuste de la distribucion interna */
+
+.Dashboard .Tile .WebCon_Sizer {
+    position: relative;
+    box-sizing: border-box;
+}
+
+.Dashboard .Tile_Icon {
+    position: absolute;
+    top: 12px;
+    left: 0;
+    right: 0;
+    font-size: 26px;
+    line-height: 30px;
+    margin: 0;
+    text-align: center;
+}
+
+.Dashboard .Tile_Title {
+    padding-top: 0;
+}
+
+.Dashboard .Tile_Subtitle {
+    margin-top: 0;
+}
+/* Sprint 3 - Estilos comunes de los listados */
+
+.ListadoGestion .WebList {
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+.ListadoGestion .WebList_Head {
+    background-color: #18334d;
+}
+
+.ListadoGestion .WebList_Head th,
+.ListadoGestion .WebList_Head td,
+.ListadoGestion .WebList_Head span,
+.ListadoGestion .WebList_Head div {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.ListadoGestion .WebList_Body td {
+    color: #18334d;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.ListadoGestion .WebList_Body tr:hover td {
+    background-color: #eaf3fa;
+    cursor: pointer;
+}
+/* Sprint 3 - Estilos comunes de las fichas de detalle */
+
+.FichaGestion .FichaPanel {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+.FichaGestion .WebLabel {
+    color: #18334d;
+    font-weight: 600;
+}
+
+.FichaGestion .WebForm input {
+    color: #18334d;
+    font-size: 15px;
+}
+
+.FichaGestion .WebButton button {
+    background-color: #18334d;
+    color: #ffffff;
+    border-radius: 6px;
+    font-weight: 600;
+    border: none;
+}
+
+.FichaGestion .WebButton button:hover {
+    background-color: #245675;
+}

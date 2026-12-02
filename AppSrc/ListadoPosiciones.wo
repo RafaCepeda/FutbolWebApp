@@ -2,6 +2,7 @@
 //
 // Listado de Posiciones
 // Sprint 2 - Navegacion
+// Sprint 3 - Mejora visual
 //
 
 Use cWebView.pkg
@@ -20,7 +21,10 @@ Object oListadoPosiciones is a cWebView
     Set peViewType to vtSelect
     Set piColumnCount to 12
     Set pbShowCaption to False
-    Set piMaxWidth to 1024
+    Set piMaxWidth to 1200
+    Set psCSSClass to "ListadoGestion"
+
+    // Estructura de Data Dictionaries
 
     Object oposicion_DD is a Posicion_DataDictionary
     End_Object
@@ -28,29 +32,31 @@ Object oListadoPosiciones is a cWebView
     Set Main_DD to oposicion_DD
     Set Server to oposicion_DD
 
+    // Listado de posiciones
+
     Object oList is a cWebList
         Set piColumnSpan to 0
         Set psCSSClass to "MobileList"
         Set pbServerOnRowClick to True
         Set pbFillHeight to True
-        Set pbShowHeader to False
+        Set pbShowHeader to True
         Set piSortColumn to 0
 
         Object oposicionID is a cWebColumn
             Entry_Item posicion.ID
-            Set psCaption to "posicion.ID"
+            Set psCaption to "ID"
             Set piWidth to 100
         End_Object
 
         Object oposicionNombre is a cWebColumn
             Entry_Item posicion.Nombre
-            Set psCaption to "posicion.Nombre"
-            Set piWidth to 500
+            Set psCaption to "Nombre de la posición"
+            Set piWidth to 800
         End_Object
 
         Object oDetailButton is a cWebColumnButton
             Set psCaption to "Detalle"
-            Set piWidth to 45
+            Set piWidth to 70
             Set pbFixedWidth to True
             Set pbResizable to False
             Set piListRowSpan to 1
@@ -74,6 +80,7 @@ Object oListadoPosiciones is a cWebView
 
         // Determina la accion al pulsar una fila
         // segun el origen de la navegacion.
+
         Procedure OnRowClick String sRowId
             tWebNavigateData NavigateData
             Get GetNavigateData to NavigateData
@@ -101,6 +108,8 @@ Object oListadoPosiciones is a cWebView
         End_Procedure
 
     End_Object
+
+    // Acciones del listado
 
     Object oActionGroup is a cWebMenuGroup
 
@@ -133,6 +142,7 @@ Object oListadoPosiciones is a cWebView
     End_Object
 
     // Configura los botones segun el tipo de navegacion.
+
     Procedure OnNavigateForward tWebNavigateData NavigateData Integer hoInvokingView Integer hoInvokingObject
         WebSet pbRender of oNewButton to True
         WebSet pbRender of oDetailButton to True

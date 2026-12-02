@@ -2,6 +2,7 @@
 //
 // Listado de Equipos
 // Sprint 2 - Navegacion
+// Sprint 3 - Mejora visual
 //
 
 Use cWebView.pkg
@@ -21,7 +22,10 @@ Object oListadoEquipos is a cWebView
     Set peViewType to vtSelect
     Set piColumnCount to 12
     Set pbShowCaption to False
-    Set piMaxWidth to 1024
+    Set piMaxWidth to 1200
+    Set psCSSClass to "ListadoGestion"
+
+    // Estructura de Data Dictionaries
 
     Object oliga_DD is a Liga_DataDictionary
     End_Object
@@ -33,35 +37,37 @@ Object oListadoEquipos is a cWebView
     Set Main_DD to oequipo_DD
     Set Server to oequipo_DD
 
+    // Listado de equipos
+
     Object oList is a cWebList
         Set piColumnSpan to 0
         Set psCSSClass to "MobileList"
         Set pbServerOnRowClick to True
         Set pbFillHeight to True
-        Set pbShowHeader to False
+        Set pbShowHeader to True
         Set piSortColumn to 0
 
         Object oequipoID is a cWebColumn
             Entry_Item equipo.ID
-            Set psCaption to "equipo.ID"
+            Set psCaption to "ID"
             Set piWidth to 100
         End_Object
 
         Object oequipoNombre is a cWebColumn
             Entry_Item equipo.Nombre
-            Set psCaption to "equipo.Nombre"
-            Set piWidth to 1201
+            Set psCaption to "Nombre del equipo"
+            Set piWidth to 800
         End_Object
 
         Object oligaID is a cWebColumn
             Entry_Item liga.ID
-            Set psCaption to "equipo.LigaID"
-            Set piWidth to 100
+            Set psCaption to "ID Liga"
+            Set piWidth to 200
         End_Object
 
         Object oDetailButton is a cWebColumnButton
             Set psCaption to "Detalle"
-            Set piWidth to 45
+            Set piWidth to 70
             Set pbFixedWidth to True
             Set pbResizable to False
             Set piListRowSpan to 1
@@ -85,6 +91,7 @@ Object oListadoEquipos is a cWebView
 
         // Determina la accion al pulsar una fila
         // segun el origen de la navegacion.
+
         Procedure OnRowClick String sRowId
             tWebNavigateData NavigateData
             Get GetNavigateData to NavigateData
@@ -112,6 +119,8 @@ Object oListadoEquipos is a cWebView
         End_Procedure
 
     End_Object
+
+    // Acciones del listado
 
     Object oActionGroup is a cWebMenuGroup
 
@@ -144,6 +153,7 @@ Object oListadoEquipos is a cWebView
     End_Object
 
     // Configura los botones segun el tipo de navegacion.
+
     Procedure OnNavigateForward tWebNavigateData NavigateData Integer hoInvokingView Integer hoInvokingObject
         WebSet pbRender of oNewButton to True
         WebSet pbRender of oDetailButton to True

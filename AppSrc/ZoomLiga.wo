@@ -1,7 +1,6 @@
-﻿
-//
+﻿//
 // Detalles de la liga
-// Sprint 2 - From Parent con listado integrado
+// Sprint 3 - Mejora visual
 //
 
 Use cWebView.pkg
@@ -23,6 +22,7 @@ Object oZoomLiga is a cWebView
     Set pbShowCaption to False
     Set Verify_Save_Msg to 0
     Set piMaxWidth to 1024
+    Set psCSSClass to "FichaGestion"
 
     Object oliga_DD is a Liga_DataDictionary
     End_Object
@@ -37,6 +37,7 @@ Object oZoomLiga is a cWebView
 
     Object oWebMainPanel is a cWebPanel
         Set piColumnCount to 12
+        Set psCSSClass to "FichaPanel"
         WebSetResponsive piColumnCount rmMobile to 4
 
         Object oligaID is a cWebForm
@@ -49,10 +50,10 @@ Object oZoomLiga is a cWebView
 
         Object oligaNombre is a cWebForm
             Entry_Item liga.Nombre
-            Set piColumnSpan to 12
+            Set piColumnSpan to 10
             Set piColumnIndex to 0
             Set peLabelPosition to lpTop
-            Set psLabel to "Nombre"
+            Set psLabel to "Nombre de la liga"
         End_Object
 
         Object oligaPais is a cWebForm
@@ -60,23 +61,24 @@ Object oZoomLiga is a cWebView
             Set piColumnSpan to 8
             Set piColumnIndex to 0
             Set peLabelPosition to lpTop
-            Set psLabel to "Pais"
+            Set psLabel to "País"
         End_Object
 
         Object oligaEquipos is a cWebForm
             Entry_Item liga.Equipos
-            Set piColumnSpan to 2
+            Set piColumnSpan to 4
             Set piColumnIndex to 0
             Set peLabelPosition to lpTop
-            Set psLabel to "Equipos"
+            Set psLabel to "Equipos actuales"
         End_Object
 
         Object oligaEquiposMax is a cWebForm
             Entry_Item liga.EquiposMax
-            Set piColumnSpan to 2
-            Set piColumnIndex to 0
+            Set piColumnSpan to 4
+            Set piColumnIndex to 4
             Set peLabelPosition to lpTop
-            Set psLabel to "EquiposMax"
+            Set psLabel to "Máximo de equipos"
+            WebSetResponsive piColumnIndex rmMobile to 0
         End_Object
 
         // Muestra los equipos relacionados con la liga actual.
@@ -84,6 +86,7 @@ Object oZoomLiga is a cWebView
             Set Server to oequipo_DD
             Set piColumnSpan to 0
             Set piColumnIndex to 0
+            Set psCSSClass to "MobileList"
             Set pbFillHeight to False
             Set piHeight to 250
             Set pbShowHeader to True
@@ -109,7 +112,7 @@ Object oZoomLiga is a cWebView
 
         Object oSaveBtn is a cWebMenuItem
             Set psCSSClass to "WebSaveMenuItem"
-            Set psCaption to "Save"
+            Set psCaption to "Guardar"
 
             Procedure OnClick
                 Send Request_Save
@@ -119,7 +122,7 @@ Object oZoomLiga is a cWebView
 
         Object oEditBtn is a cWebMenuItem
             Set psCSSClass to "WebEditMenuItem"
-            Set psCaption to "Edit"
+            Set psCaption to "Editar"
 
             Procedure OnClick
                 Send ChangeEditMode True
@@ -130,7 +133,7 @@ Object oZoomLiga is a cWebView
 
         Object oDeleteBtn is a cWebMenuItem
             Set psCSSClass to "WebDeleteMenuItem"
-            Set psCaption to "Delete"
+            Set psCaption to "Eliminar"
             Set peActionDisplay to adMenu
 
             Procedure OnClick
@@ -141,7 +144,7 @@ Object oZoomLiga is a cWebView
 
         Object oCancelChangesBtn is a cWebMenuItem
             Set psCSSClass to "WebIcon_Refresh"
-            Set psCaption to "Clear Changes"
+            Set psCaption to "Cancelar cambios"
             Set peActionDisplay to adMenu
 
             Procedure OnClick
