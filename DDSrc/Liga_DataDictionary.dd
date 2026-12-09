@@ -4,11 +4,11 @@ Open liga
 Open equipo
 
 Class Liga_DataDictionary is a DataDictionary
-    
+
     Procedure Construct_Object
         Forward Send Construct_Object
-        Set Main_File to liga.File_Number
 
+        Set Main_File to liga.File_Number
         Set Add_Client_File to equipo.File_Number
 
         Set Foreign_Field_Option DD_KEYFIELD DD_NOPUT to True

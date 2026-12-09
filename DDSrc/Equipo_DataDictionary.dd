@@ -22,5 +22,26 @@ Class Equipo_DataDictionary is a DataDictionary
         Set Foreign_Field_Option DD_DEFAULT DD_DISPLAYONLY to True
 
     End_Procedure
+    Procedure Backout
+        Forward Send Backout
+        Decrement liga.Equipos
+    End_Procedure
 
+    Procedure Update
+        Forward Send Update
+        Increment liga.Equipos
+    End_Procedure
+        Function Validate_Save Returns Integer
+        Integer iError
+
+        Forward Get Validate_Save to iError
+        If (iError <> 0) Function_Return iError
+
+        If (liga.Equipos > liga.EquiposMax) Begin
+            Error DFERR_OPERATOR "La liga ha alcanzado el numero maximo de equipos."
+            Function_Return 1
+        End
+
+        Function_Return 0
+    End_Function
 End_Class

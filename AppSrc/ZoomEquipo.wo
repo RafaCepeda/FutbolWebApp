@@ -1,6 +1,6 @@
 ﻿//
 // Detalles del equipo
-// Sprint 3 - Mejora visual
+// Sprint 4 - Seleccion de liga
 //
 
 Use cWebView.pkg
@@ -59,6 +59,15 @@ Object oZoomEquipo is a cWebView
             Set piColumnIndex to 0
             Set peLabelPosition to lpTop
             Set psLabel to "ID Liga"
+            Set pbPromptButton to True
+            Set pbServerOnPrompt to True
+
+            WebRegisterPath ntNavigateForward oListadoLigas
+
+            Procedure OnPrompt
+                Send NavigatePath
+            End_Procedure
+
         End_Object
 
     End_Object
