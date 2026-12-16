@@ -1,0 +1,346 @@
+﻿
+//
+// Editar posiciones del jugador
+// Sprint 5 - JugadorPosicion
+//
+
+Use cWebView.pkg
+Use cWebList.pkg
+Use cWebColumn.pkg
+Use cWebButton.pkg
+Use cWebPanel.pkg
+
+Use Liga_DataDictionary.dd
+Use Equipo_DataDictionary.dd
+Use Jugador_DataDictionary.dd
+Use Posicion_DataDictionary.dd
+Use JugadorPosicion_DataDictionary.dd
+
+Object oSelectJugadorPosicion is a cWebView
+    Set psCaption to "Editar posiciones"
+    Set peWebViewStyle to wvsDrilldown
+    Set peViewType to vtSelect
+    Set piColumnCount to 12
+    Set pbShowCaption to False
+    Set piMaxWidth to 1024
+
+    // Data Dictionaries de las listas
+
+    Object oliga_DD is a Liga_DataDictionary
+    End_Object
+
+    Object oequipo_DD is a Equipo_DataDictionary
+        Set DDO_Server to oliga_DD
+    End_Object
+
+    Object ojugador_DD is a Jugador_DataDictionary
+        Set DDO_Server to oequipo_DD
+    End_Object
+
+    Object oposicion_DD is a Posicion_DataDictionary
+    End_Object
+
+    Object ojugadorposicion_DD is a JugadorPosicion_DataDictionary
+        Set DDO_Server to ojugador_DD
+        Set DDO_Server to oposicion_DD
+        Set Constrain_File to jugador.File_Number
+    End_Object
+
+    Object oposicionTotal_DD is a Posicion_DataDictionary
+    End_Object
+
+    // Estructura independiente para crear relaciones
+
+    Object oAltaLiga_DD is a Liga_DataDictionary
+    End_Object
+
+    Object oAltaEquipo_DD is a Equipo_DataDictionary
+        Set DDO_Server to oAltaLiga_DD
+    End_Object
+
+    Object oAltaJugador_DD is a Jugador_DataDictionary
+        Set DDO_Server to oAltaEquipo_DD
+    End_Object
+
+    Object oAltaPosicion_DD is a Posicion_DataDictionary
+    End_Object
+
+    Object oAltaJugadorPosicion_DD is a JugadorPosicion_DataDictionary
+        Set DDO_Server to oAltaJugador_DD
+        Set DDO_Server to oAltaPosicion_DD
+        Set Auto_Fill_State to False
+    End_Object
+
+    Set Main_DD to ojugadorposicion_DD
+    Set Server to ojugadorposicion_DD
+
+    Send AddDDOStructure oposicionTotal_DD
+    Send AddDDOStructure oAltaJugadorPosicion_DD
+
+    // Preparar una nueva relacion
+
+    Function PrepararAlta Integer iJugadorID Integer iPosicionID Returns Boolean
+        Boolean bEncontrado bHasRecord
+
+        Send Clear_All of oAltaJugadorPosicion_DD
+
+        // Recuperar el jugador
+
+        Move iJugadorID to jugador.ID
+        Send Request_Find of oAltaJugador_DD EQ jugador.File_Number 1
+        Move (Found) to bEncontrado
+
+        If (not(bEncontrado)) Begin
+            Function_Return False
+        End
+
+        // Recuperar la posicion
+
+        Move iPosicionID to posicion.ID
+        Send Request_Find of oAltaPosicion_DD EQ posicion.File_Number 1
+        Move (Found) to bEncontrado
+
+        If (not(bEncontrado)) Begin
+            Function_Return False
+        End
+
+        // Comprobar que no hay una relacion activa
+
+        Get HasRecord of oAltaJugadorPosicion_DD to bHasRecord
+
+        Function_Return (not(bHasRecord))
+
+    End_Function
+
+    // Asignar una posicion
+
+    Procedure AnadirPosicion
+        Integer iJugadorID iPosicionID
+        Boolean bJugador bPosicion
+        Boolean bEncontrado bPreparado bError bHasRecord
+
+        Get HasRecord of ojugador_DD to bJugador
+        Get HasRecord of oposicionTotal_DD to bPosicion
+
+        If (not(bJugador)) Begin
+            Send ShowInfoBox "No hay un jugador seleccionado."
+            Procedure_Return
+        End
+
+        If (not(bPosicion)) Begin
+            Send ShowInfoBox "Selecciona una posicion."
+            Procedure_Return
+        End
+
+        Get Field_Current_Value of ojugador_DD Field jugador.ID to iJugadorID
+        Get Field_Current_Value of oposicionTotal_DD Field posicion.ID to iPosicionID
+
+        // Cargar los registros padre
+
+        Get PrepararAlta iJugadorID iPosicionID to bPreparado
+
+        If (not(bPreparado)) Begin
+            Send Clear_All of oAltaJugadorPosicion_DD
+            Send ShowInfoBox "No se ha podido preparar la relacion."
+            Procedure_Return
+        End
+
+        // Buscar duplicados mediante el indice 2
+
+        Move iJugadorID to jugador.ID
+        Move iPosicionID to posicion.ID
+
+        Send Request_Find of oAltaJugadorPosicion_DD EQ jugadorposicion.File_Number 2
+        Move (Found) to bEncontrado
+
+        If (bEncontrado) Begin
+            Send Clear_All of oAltaJugadorPosicion_DD
+            Send ShowInfoBox "La posicion ya esta asignada a este jugador."
+            Procedure_Return
+        End
+
+        // Preparar el nuevo registro y sus padres
+
+        Get PrepararAlta iJugadorID iPosicionID to bPreparado
+
+        If (not(bPreparado)) Begin
+            Send Clear_All of oAltaJugadorPosicion_DD
+            Send ShowInfoBox "No se ha podido preparar un registro nuevo."
+            Procedure_Return
+        End
+
+        // Establecer los valores de la relacion
+
+        Set Field_Changed_Value of oAltaJugadorPosicion_DD Field jugadorposicion.JugadorID to iJugadorID
+        Set Field_Changed_Value of oAltaJugadorPosicion_DD Field jugadorposicion.PosicionID to iPosicionID
+
+        Set Changed_State of oAltaJugadorPosicion_DD to True
+
+        // Validar el nuevo registro
+
+        Get Request_Validate of oAltaJugadorPosicion_DD to bError
+
+        If (bError) Begin
+            Send Clear_All of oAltaJugadorPosicion_DD
+            Procedure_Return
+        End
+
+        // Evitar sobrescribir una relacion existente
+
+        Get HasRecord of oAltaJugadorPosicion_DD to bHasRecord
+
+        If (bHasRecord) Begin
+            Send Clear_All of oAltaJugadorPosicion_DD
+            Send ShowInfoBox "Se ha cancelado el alta para evitar modificar otra posicion."
+            Procedure_Return
+        End
+
+        // Guardar sin volver a limpiar los padres
+
+        Send Request_Save of oAltaJugadorPosicion_DD
+        Move (Err) to bError
+
+        Send Clear_All of oAltaJugadorPosicion_DD
+
+        If (bError) Begin
+            Procedure_Return
+        End
+
+        // Actualizar las posiciones asignadas
+
+        Send RefreshListFromDD of oPosicionesJugador
+
+    End_Procedure
+
+    // Eliminar una posicion asignada
+
+    Procedure QuitarPosicion
+        Boolean bHasRecord bError
+
+        Get HasRecord of ojugadorposicion_DD to bHasRecord
+
+        If (not(bHasRecord)) Begin
+            Send ShowInfoBox "Selecciona una posicion del jugador."
+            Procedure_Return
+        End
+
+        Send Request_Delete of ojugadorposicion_DD
+        Move (Err) to bError
+
+        If (bError) Begin
+            Procedure_Return
+        End
+
+        Send RefreshListFromDD of oPosicionesJugador
+
+    End_Procedure
+
+    // Panel izquierdo
+
+    Object oPanelIzquierdo is a cWebPanel
+        Set peRegion to prLeft
+        Set piWidth to 400
+        Set piColumnCount to 12
+
+        Object oPosicionesTotales is a cWebList
+            Set Server to oposicionTotal_DD
+            Set pbDataAware to True
+            Set peDbGridType to gtAutomatic
+            Set piColumnSpan to 12
+            Set piHeight to 350
+            Set psCSSClass to "MobileList"
+            Set pbShowHeader to True
+            Set pbServerOnRowClick to True
+            Set piSortColumn to 0
+
+            Object oIDTotal is a cWebColumn
+                Entry_Item posicion.ID
+                Set psCaption to "ID"
+                Set piWidth to 50
+            End_Object
+
+            Object oNombrePosicionTotal is a cWebColumn
+                Entry_Item posicion.Nombre
+                Set psCaption to "Posiciones totales"
+                Set piWidth to 200
+            End_Object
+
+        End_Object
+
+    End_Object
+
+    // Panel central
+
+    Object oPanelCentral is a cWebPanel
+        Set peRegion to prCenter
+        Set piColumnCount to 1
+
+        Object oAnadirBtn is a cWebButton
+            Set psCaption to ">"
+            Set piColumnSpan to 1
+
+            Procedure OnClick
+                Send AnadirPosicion of oSelectJugadorPosicion
+            End_Procedure
+
+        End_Object
+
+        Object oQuitarBtn is a cWebButton
+            Set psCaption to "<"
+            Set piColumnSpan to 1
+
+            Procedure OnClick
+                Send QuitarPosicion of oSelectJugadorPosicion
+            End_Procedure
+
+        End_Object
+
+    End_Object
+
+    // Panel derecho
+
+    Object oPanelDerecho is a cWebPanel
+        Set peRegion to prRight
+        Set piWidth to 400
+        Set piColumnCount to 12
+
+        Object oPosicionesJugador is a cWebList
+            Set Server to ojugadorposicion_DD
+            Set pbDataAware to True
+            Set peDbGridType to gtAutomatic
+            Set piColumnSpan to 12
+            Set piHeight to 350
+            Set psCSSClass to "MobileList"
+            Set pbShowHeader to True
+            Set pbServerOnRowClick to True
+            Set piSortColumn to 0
+
+            Object oIDRelacion is a cWebColumn
+                Entry_Item jugadorposicion.ID
+                Set psCaption to "ID"
+                Set piWidth to 50
+            End_Object
+
+            Object oNombrePosicionJugador is a cWebColumn
+                Entry_Item posicion.Nombre
+                Set psCaption to "Posiciones del jugador"
+                Set piWidth to 200
+            End_Object
+
+        End_Object
+
+    End_Object
+
+    // Inicializacion de las listas
+
+    Procedure OnNavigateForward tWebNavigateData NavigateData Integer hoInvokingView Integer hoInvokingObject
+
+        Forward Send OnNavigateForward NavigateData hoInvokingView hoInvokingObject
+
+        Send Find of oposicionTotal_DD FIRST_RECORD 1
+        Send Find of ojugadorposicion_DD FIRST_RECORD 2
+
+    End_Procedure
+
+End_Object
+1

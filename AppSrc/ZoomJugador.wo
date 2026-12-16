@@ -3,6 +3,7 @@
 // Detalles del jugador
 // Sprint 2 - Navegacion From Child y Undefined
 // Sprint 3 - Mejora visual
+// Sprint 5 - Gestion de posiciones del jugador
 //
 
 Use cWebView.pkg
@@ -11,10 +12,14 @@ Use cWebMenuGroup.pkg
 Use cWebMenuItem.pkg
 Use cWebForm.pkg
 Use cWebButton.pkg
+Use cWebList.pkg
+Use cWebColumn.pkg
 
 Use Liga_DataDictionary.dd
 Use Equipo_DataDictionary.dd
 Use Jugador_DataDictionary.dd
+Use Posicion_DataDictionary.dd
+Use JugadorPosicion_DataDictionary.dd
 
 Object oZoomJugador is a cWebView
     Set piColumnCount to 12
@@ -37,6 +42,15 @@ Object oZoomJugador is a cWebView
 
     Object ojugador_DD is a Jugador_DataDictionary
         Set DDO_Server to oequipo_DD
+    End_Object
+
+    Object oposicion_DD is a Posicion_DataDictionary
+    End_Object
+
+    Object ojugadorposicion_DD is a JugadorPosicion_DataDictionary
+        Set DDO_Server to ojugador_DD
+        Set DDO_Server to oposicion_DD
+        Set Constrain_File to jugador.File_Number
     End_Object
 
     Set Main_DD to ojugador_DD
@@ -92,24 +106,44 @@ Object oZoomJugador is a cWebView
             WebRegisterPath ntNavigateForward oListadoEquipos
 
             // Navegacion From Child hacia el selector de equipos.
+
             Procedure OnPrompt
                 Send NavigatePath
             End_Procedure
 
         End_Object
 
-        Object oVerPosicionesBtn is a cWebButton
-            Set psCaption to "Ver posiciones"
+        // Sprint 5 - Edicion de posiciones
+
+        Object oEditarPosicionesBtn is a cWebButton
+            Set psCaption to "Editar posiciones"
             Set piColumnSpan to 4
             Set piColumnIndex to 0
 
-            WebRegisterPath ntNavigateForwardCustom oListadoPosiciones
+            WebRegisterPath ntNavigateForward oSelectJugadorPosicion
 
-            // Navegacion Undefined sin relacion directa
-            // entre los diccionarios de datos de ambas vistas.
+            // Navegacion From Parent hacia JugadorPosicion.
+
             Procedure OnClick
                 Send NavigatePath
             End_Procedure
+
+        End_Object
+
+        // Lista de posiciones asignadas al jugador
+
+        Object oListaPosiciones is a cWebList
+            Set Server to ojugadorposicion_DD
+            Set piColumnSpan to 12
+            Set piColumnIndex to 0
+            Set piHeight to 180
+            Set pbShowHeader to True
+
+            Object oPosicionNombre is a cWebColumn
+                Entry_Item posicion.Nombre
+                Set psCaption to "Posiciones asignadas"
+                Set piWidth to 200
+            End_Object
 
         End_Object
 
@@ -180,7 +214,8 @@ Object oZoomJugador is a cWebView
         WebSet pbRender of oCancelChangesBtn to False
         WebSet pbRender of oDeleteBtn to False
 
-        WebSet pbRender of oVerPosicionesBtn to bHasRecord
+        WebSet pbRender of oEditarPosicionesBtn to (bHasRecord and not(NavigateData.bReadOnly))
+        WebSet pbRender of oListaPosiciones to bHasRecord
 
         If (NavigateData.bReadOnly) Begin
             WebSet pbRender of oEditBtn to True
